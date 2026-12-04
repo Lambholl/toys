@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>圣诞快乐 · 雪夜小屋</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 全局覆盖层：雪、暗角、噪点、手、结尾 -->
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div id="vignette" aria-hidden="true"></div>
+  <div id="grain" aria-hidden="true"></div>
+  <svg id="hand" viewBox="0 0 120 200" aria-hidden="true">
+    <g stroke="currentColor" stroke-width="10" stroke-linecap="round" fill="none">
+      <path d="M36 122 L16 26"/>
+      <path d="M52 110 L44 4"/>
+      <path d="M68 110 L74 2"/>
+      <path d="M84 120 L102 24"/>
+      <path d="M30 152 L2 112"/>
+      <path d="M60 176 L60 200"/>
+    </g>
+    <ellipse cx="60" cy="146" rx="32" ry="38" fill="currentColor"/>
+  </svg>
+  <div id="endmsg" aria-live="polite">圣诞快乐。</div>
+  <div id="blackout" aria-hidden="true"></div>
+  <button id="music" type="button">🔔 播放圣诞音乐</button>
+
+  <header class="nav">
+    <a class="brand" href="#top" data-text="❄ 雪夜小屋">❄ 雪夜小屋</a>
+    <nav class="links">
+      <a href="#bless">祝福</a><a href="#gifts">礼物</a><a href="#recipe">食谱</a><a href="#wall">留言</a>
+    </nav>
+    <span class="nav-cd" id="cd">--</span>
+  </header>
+
+  <main>
+    <!-- 0 · 温馨 -->
+    <section id="top" class="hero fade" data-level="0">
+      <div class="inner hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow" id="hero-eyebrow">2026 · 平安夜</p>
+          <h1 id="hero-title">圣诞快乐！</h1>
+          <p class="sub" id="hero-sub">愿这个冬天，每一盏灯都为你而亮。</p>
+          <a class="btn" href="#bless">收下祝福 ✨</a>
+        </div>
+        <div class="hero-art">
+          <div data-tree></div>
+          <div class="hero-santa" data-santa data-mode="hero"></div>
+        </div>
+      </div>
+      <p class="scroll-hint">向下滚动 ↓</p>
+    </section>
+
+    <section id="bless" class="cream fade" data-level="0.03">
+      <div class="inner">
+        <h2>致你，和你爱的人</h2>
+        <div class="cards">
+          <article class="card"><span class="ico">🕯️</span><h3>温暖</h3><p>愿你在这个冬夜，被温暖包围。愿每一扇窗都亮着灯，愿每一扇门都锁好。</p></article>
+          <article class="card"><span class="ico">🏠</span><h3>团圆</h3><p>无论走得多远，总有一盏灯为你留着，总有人在家里等你回来。</p></article>
+          <article class="card"><span class="ico">✨</span><h3>平安</h3><p>愿你和家人平安喜乐，岁岁年年，万事胜意。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gifts" class="cream2 fade" data-level="0.06">
+      <div class="inner center">
+        <h2>拆礼物</h2>
+        <p class="lead">点一点，看看圣诞老人给你准备了什么 🎅</p>
+        <div class="gifts">
+          <button class="gift" type="button" data-note="一杯热可可 ☕"><span class="lid"></span><span class="bow"></span></button>
+          <button class="gift green" type="button" data-note="一条红围巾 🧣"><span class="lid"></span><span class="bow"></span></button>
+          <button class="gift gold" type="button" data-note="一个大大的拥抱 🤗"><span class="lid"></span><span class="bow"></span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="recipe" class="cream fade" data-level="0.1">
+      <div class="inner recipe">
+        <div>
+          <h2>雪夜热可可</h2>
+          <p class="lead">最适合平安夜的一杯，十分钟就能做好。</p>
+          <h3>材料</h3>
+          <ul>
+            <li>全脂牛奶 300 ml</li>
+            <li>黑巧克力 40 g</li>
+            <li>可可粉 1 大勺</li>
+            <li>砂糖 1 小勺</li>
+            <li>肉桂粉、棉花糖 少许</li>
+          </ul>
+        </div>
+        <div>
+          <h3>步骤</h3>
+          <ol>
+            <li>牛奶小火加热到冒小泡，不要煮沸。</li>
+            <li>加入切碎的巧克力，慢慢搅拌至融化。</li>
+            <li>筛入可可粉和砂糖，继续搅拌一分钟。</li>
+            <li>倒进你最喜欢的杯子。</li>
+            <li>撒一点肉桂粉，放上棉花糖。</li>
+            <li>趁热喝完，然后早点睡。</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1 · 细微违和 -->
+    <section class="santa-sec cream2 fade" data-level="0.16">
+      <div class="inner santa-grid">
+        <div class="big-santa" data-santa data-mode="track"></div>
+        <div>
+          <h2>圣诞老人正在路上</h2>
+          <p>他会在平安夜悄悄来到每一户人家，把礼物放在圣诞树下。</p>
+          <p>他看得见每一个孩子——谁乖，谁不乖，谁还没睡。</p>
+          <p>所以记得早点睡哦。</p>
+          <p class="note">（晃晃鼠标试试，圣诞老人在看着你呢！）</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="wall" class="cream fade" data-level="0.22">
+      <div class="inner">
+        <h2>留言墙</h2>
+        <ul class="wall" id="wall1">
+          <li><b>小林</b><span>今年终于下雪了！圣诞快乐 ❄</span><time>12-24 20:13</time></li>
+          <li><b>阿雪</b><span>祝大家平安喜乐～</span><time>12-24 20:41</time></li>
+          <li><b>妈妈</b><span>早点回家吃饭。</span><time>12-24 21:02</time></li>
+          <li><b>小周</b><span>有人一起去看灯吗？</span><time>12-24 21:30</time></li>
+          <li><b>匿名</b><span>他今年也会来的。</span><time>12-24 21:30</time></li>
+          <li><b>圆圆</b><span>圣诞快乐！！🎄</span><time>12-24 22:15</time></li>
+          <li><b>匿名</b><span>他今年也会来的。</span><time>12-24 22:15</time></li>
+        </ul>
+        <form class="wall-form" id="wall-form">
+          <input id="wall-input" maxlength="40" placeholder="写下你的祝福……" autocomplete="off">
+          <button type="submit">发送</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="cream2 fade" data-level="0.28">
+      <div class="inner center">
+        <h2>数一数驯鹿</h2>
+        <p class="lead">圣诞老人的雪橇由 8 只驯鹿拉着。你能数清楚吗？</p>
+        <div class="deer-row" id="deer1"></div>
+        <p class="deer-count">共 8 只</p>
+      </div>
+    </section>
+
+    <!-- 2 · 明显异常 -->
+    <section class="faded1 fade" data-level="0.36">
+      <div class="inner article">
+        <h2>关于圣诞节的小知识</h2>
+        <p><span class="swap" data-at="0.33" data-alt="人们把树搬进屋里，是为了让它挡住窗户。窗外有东西。">圣诞树的传统据说来自北欧，人们在冬天把常青树搬进屋里，象征生命的延续。</span></p>
+        <p><span class="swap" data-at="0.36" data-alt="挂在床头的袜子，是用来确认你还躺在床上的。">挂在床头的袜子是用来装礼物的，越大的袜子能装越多的惊喜。</span></p>
+        <p><span class="swap" data-at="0.385" data-alt="如果第二天饼干还在，说明他没有吃。说明他还没有走。">很多家庭会在平安夜留一杯牛奶和几块饼干，作为给圣诞老人的谢礼。</span></p>
+        <p><span class="swap" data-at="0.41" data-alt="他知道你有没有睡着。他知道你有没有睡着。他知道你有没有睡着。">孩子们相信，只要乖乖睡觉，第二天早上礼物就会出现在树下。</span></p>
+      </div>
+    </section>
+
+    <section class="faded2 fade" data-level="0.44">
+      <div class="inner center">
+        <h2 class="loose">还有一份礼物</h2>
+        <p class="lead">这份是专门给你的。</p>
+        <div class="gifts muted">
+          <button class="gift" type="button" data-note="空的。"><span class="lid"></span><span class="bow"></span></button>
+          <button class="gift green" type="button" data-note="也是空的。"><span class="lid"></span><span class="bow"></span></button>
+          <button class="gift gold" type="button" data-dynamic="1"><span class="lid"></span><span class="bow"></span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="faded3 fade wobble" data-level="0.5" style="--dir:-1">
+      <div class="inner">
+        <h2>留言墙</h2>
+        <ul class="wall dim" id="wall2"></ul>
+        <form class="wall-form"><input disabled placeholder="你已经说过了。"><button type="button" disabled>发送</button></form>
+      </div>
+    </section>
+
+    <!-- 3 · 崩坏 -->
+    <section class="grey fade wobble shake" data-level="0.58" style="--dir:1">
+      <div class="inner center">
+        <h2 class="glitch huge" data-text="圣诞快乐">圣诞快乐</h2>
+        <p class="lead">距离他到来还有</p>
+        <p class="big-cd" id="cd2">00 天 00:00:00</p>
+        <p>倒计时已经结束了。倒计时还在继续。</p>
+        <div class="deer-row chaos" id="deer3"></div>
+        <p class="deer-count">共 8 只</p>
+      </div>
+    </section>
+
+    <section class="ashen fade wobble" data-level="0.66" style="--dir:-1">
+      <div class="inner santa-grid">
+        <div class="dead-tree" data-tree="dead"></div>
+        <div>
+          <h2 class="glitch" data-text="树下的礼物">树下的礼物</h2>
+          <p>树下的礼物没有人拆。</p>
+          <p>因为拆礼物的人还没有醒。</p>
+          <p class="faint">灯是什么时候灭的？</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · 恐怖 -->
+    <section class="abyss" data-level="0.74">
+      <div class="rise-field" id="rise"></div>
+      <div class="inner center">
+        <h2 class="red">请不要停下来</h2>
+        <p class="faint">他在后面。</p>
+      </div>
+    </section>
+
+    <section class="corridor" data-level="0.86" id="corridor">
+      <div class="sticky" id="corridor-stage">
+        <div class="figure" id="figure">
+          <i class="head"></i><i class="torso"></i><i class="arm l"></i><i class="arm r"></i><i class="leg l"></i><i class="leg r"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · 终局 -->
+    <section class="final" data-level="1" id="final">
+      <div class="sticky">
+        <p class="final-text" id="final-a">最后一份礼物。</p>
+        <p class="final-text" id="final-q">你为什么还在往下滚？</p>
+        <div class="candle" id="candle"><i class="flame"></i><i class="halo"></i><i class="stick"></i></div>
+        <div class="face-wrap" id="face"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>

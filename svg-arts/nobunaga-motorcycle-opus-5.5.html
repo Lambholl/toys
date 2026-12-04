@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>天下布武 ― 織田信長、爆走す</title>
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: radial-gradient(ellipse at center, #1d1426 0%, #08060c 75%);
+    font-family: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+    color: #e9d9b5;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+  svg#stage {
+    width: min(96vw, 1100px);
+    height: auto;
+    border-radius: 14px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.6), 0 0 0 1px rgba(255,210,140,.15);
+    cursor: pointer;
+    display: block;
+  }
+  .hint { font-size: 14px; opacity: .6; letter-spacing: .1em; }
+
+  /* ---- 一時停止 ---- */
+  svg.paused * { animation-play-state: paused !important; }
+
+  /* ---- 背景スクロール ---- */
+  .scroll { animation: scroll linear infinite; }
+  .far     { animation-duration: 40s; }
+  .clouds  { animation-duration: 70s; }
+  .mid     { animation-duration: 14s; }
+  .near    { animation-duration: 1.6s; }
+  @keyframes scroll { to { transform: translateX(-800px); } }
+
+  /* 道路標識（たまに通過） */
+  .sign { animation: signpass 7s linear infinite; }
+  @keyframes signpass {
+    0%     { transform: translateX(0); }
+    31.4%  { transform: translateX(-1100px); }
+    100%   { transform: translateX(-1100px); }
+  }
+
+  /* ---- バイク & 信長の揺れ ---- */
+  .bounce { animation: bounce .26s ease-in-out infinite; }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-2.5px); }
+  }
+  .rider { animation: bob .52s ease-in-out infinite; }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-1.8px); }
+  }
+
+  /* ---- 排気煙 ---- */
+  .puff {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: puff .9s ease-out infinite;
+    opacity: 0;
+  }
+  @keyframes puff {
+    0%   { transform: translate(0,0) scale(.4); opacity: .75; }
+    100% { transform: translate(-150px,-28px) scale(2.8); opacity: 0; }
+  }
+
+  /* ---- スピード線 ---- */
+  .speed {
+    animation: speed linear infinite;
+  }
+  @keyframes speed {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-1100px); }
+  }
+
+  /* ---- 桜吹雪 ---- */
+  .petal {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    from { transform: translate(var(--x), -30px) rotate(0deg); }
+    to   { transform: translate(calc(var(--x) - 650px), 480px) rotate(var(--r)); }
+  }
+
+  /* ---- 吹き出し ---- */
+  .bubble { animation: bubble 7s ease-in-out infinite; opacity: 0; }
+  @keyframes bubble {
+    0%, 50%  { opacity: 0; transform: translateY(6px); }
+    56%, 88% { opacity: 1; transform: translateY(0); }
+    94%,100% { opacity: 0; transform: translateY(-4px); }
+  }
+
+  /* ---- ヘッドライト明滅 ---- */
+  .beam { animation: flicker 2.3s ease-in-out infinite; }
+  @keyframes flicker {
+    0%, 100% { opacity: .85; }
+    50%      { opacity: .6; }
+  }
+
+  /* ---- 夕陽 ---- */
+  .sun { animation: sunglow 5s ease-in-out infinite; }
+  @keyframes sunglow {
+    0%, 100% { opacity: .95; }
+    50%      { opacity: .8; }
+  }
+</style>
+</head>
+<body>
+
+<svg id="stage" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="織田信長がバイクで疾走するアニメーション">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0"    stop-color="#22163f"/>
+      <stop offset="0.45" stop-color="#8a3a6b"/>
+      <stop offset="0.75" stop-color="#e2694a"/>
+      <stop offset="1"    stop-color="#f7a548"/>
+    </linearGradient>
+    <radialGradient id="sunGrad">
+      <stop offset="0"   stop-color="#fff1b8"/>
+      <stop offset="0.5" stop-color="#ffb347"/>
+      <stop offset="1"   stop-color="#ff5a36" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3540"/>
+      <stop offset="1" stop-color="#1b1820"/>
+    </linearGradient>
+    <linearGradient id="capeGrad" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0"   stop-color="#e0141e"/>
+      <stop offset="0.6" stop-color="#a1000c"/>
+      <stop offset="1"   stop-color="#5c0008"/>
+    </linearGradient>
+    <linearGradient id="lacquer" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b3b44"/>
+      <stop offset="1" stop-color="#0b0b10"/>
+    </linearGradient>
+    <linearGradient id="tankGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0"   stop-color="#ff3a3a"/>
+      <stop offset="0.5" stop-color="#b30010"/>
+      <stop offset="1"   stop-color="#6a0008"/>
+    </linearGradient>
+    <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0"   stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#9a9aa6"/>
+      <stop offset="1"   stop-color="#55555f"/>
+    </linearGradient>
+    <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff6c2" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#fff6c2" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="flagGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e8b400"/>
+      <stop offset="1" stop-color="#ffd84a"/>
+    </linearGradient>
+
+    <clipPath id="torsoClip">
+      <path d="M338 262 L372 178 Q398 170 424 182 L404 266 Z"/>
+    </clipPath>
+
+    <!-- 車輪（回転付き） -->
+    <g id="wheel">
+      <circle r="38" fill="none" stroke="#141418" stroke-width="12"/>
+      <circle r="38" fill="none" stroke="#2a2a30" stroke-width="2" stroke-dasharray="4 6"/>
+      <circle r="31" fill="#1e1e24" fill-opacity=".55" stroke="url(#chrome)" stroke-width="3"/>
+      <g>
+        <animateTransform attributeName="transform" type="rotate"
+                          from="0" to="360" dur="0.55s" repeatCount="indefinite"/>
+        <g stroke="#c8c8d2" stroke-width="1.6">
+          <line x1="-30" y1="0" x2="30" y2="0"/>
+          <line x1="-30" y1="0" x2="30" y2="0" transform="rotate(30)"/>
+          <line x1="-30" y1="0" x2="30" y2="0" transform="rotate(60)"/>
+          <line x1="-30" y1="0" x2="30" y2="0" transform="rotate(90)"/>
+          <line x1="-30" y1="0" x2="30" y2="0" transform="rotate(120)"/>
+          <line x1="-30" y1="0" x2="30" y2="0" transform="rotate(150)"/>
+        </g>
+        <circle r="17" fill="none" stroke="#8a8a96" stroke-width="3" stroke-dasharray="6 4"/>
+        <rect x="-3" y="-36" width="6" height="5" fill="#d4a017"/>
+      </g>
+      <circle r="6" fill="url(#chrome)"/>
+      <circle r="2" fill="#333"/>
+    </g>
+
+    <!-- 織田木瓜（簡略版） -->
+    <g id="oda-mon">
+      <g fill="none" stroke-width="1.6">
+        <ellipse cx="0" cy="-7" rx="5" ry="6.5"/>
+        <ellipse cx="0" cy="-7" rx="5" ry="6.5" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-7" rx="5" ry="6.5" transform="rotate(144)"/>
+        <ellipse cx="0" cy="-7" rx="5" ry="6.5" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-7" rx="5" ry="6.5" transform="rotate(288)"/>
+      </g>
+      <circle r="3"/>
+    </g>
+  </defs>
+
+  <!-- ===== 空 ===== -->
+  <rect width="800" height="450" fill="url(#sky)"/>
+  <circle class="sun" cx="620" cy="245" r="95" fill="url(#sunGrad)"/>
+  <circle cx="620" cy="245" r="42" fill="#ffcf6b" opacity=".9"/>
+
+  <!-- 雲 -->
+  <g class="scroll clouds" fill="#ffd7c2" opacity=".35">
+    <g id="cloudTile">
+      <ellipse cx="120" cy="80"  rx="70" ry="9"/>
+      <ellipse cx="160" cy="70"  rx="40" ry="7"/>
+      <ellipse cx="420" cy="120" rx="90" ry="8"/>
+      <ellipse cx="660" cy="60"  rx="60" ry="7"/>
+      <ellipse cx="700" cy="150" rx="50" ry="6"/>
+    </g>
+    <use href="#cloudTile" x="800"/>
+  </g>
+
+  <!-- 遠景の山 -->
+  <g class="scroll far" fill="#5b3366" opacity=".85">
+    <path id="mtnTile" d="M0 280 L80 220 L150 250 L240 160 L330 240 L400 205 L480 260 L560 185 L650 245 L720 215 L800 280 L800 390 L0 390 Z"/>
+    <use href="#mtnTile" x="800"/>
+  </g>
+  <g class="scroll far" fill="#f4e6f0" opacity=".55">
+    <path id="snowTile" d="M240 160 L222 178 L234 175 L242 182 L252 174 L258 178 Z M560 185 L545 200 L556 198 L563 204 L572 197 L576 200 Z"/>
+    <use href="#snowTile" x="800"/>
+  </g>
+
+  <!-- 中景：丘と安土城 -->
+  <g class="scroll mid">
+    <g id="midTile">
+      <path d="M0 312 Q100 285 200 300 T400 296 T600 302 T800 312 L800 390 L0 390 Z" fill="#3a2445"/>
+      <!-- 松 -->
+      <g fill="#24162c">
+        <rect x="128" y="268" width="5" height="30"/>
+        <ellipse cx="130" cy="268" rx="22" ry="7"/>
+        <ellipse cx="124" cy="258" rx="16" ry="6"/>
+        <ellipse cx="134" cy="249" rx="11" ry="5"/>
+        <rect x="688" y="276" width="4" height="28"/>
+        <ellipse cx="690" cy="276" rx="18" ry="6"/>
+        <ellipse cx="686" cy="267" rx="12" ry="5"/>
+      </g>
+      <!-- 天守 -->
+      <g fill="#24162c">
+        <polygon points="404,302 496,302 484,276 416,276"/>
+        <rect x="424" y="256" width="52" height="21"/>
+        <path d="M406 260 Q412 256 430 248 L470 248 Q488 256 494 260 Q480 258 450 258 Q420 258 406 260 Z"/>
+        <rect x="432" y="234" width="36" height="16"/>
+        <path d="M416 237 Q422 233 436 226 L464 226 Q478 233 484 237 Q470 235 450 235 Q430 235 416 237 Z"/>
+        <rect x="438" y="214" width="24" height="14"/>
+        <path d="M426 217 Q432 213 442 206 L458 206 Q468 213 474 217 Q462 215 450 215 Q438 215 426 217 Z"/>
+        <rect x="442" y="195" width="16" height="13"/>
+        <path d="M432 198 Q438 193 446 186 L454 186 Q462 193 468 198 Q458 196 450 196 Q442 196 432 198 Z"/>
+        <path d="M446 186 Q444 180 447 179 L448 186 Z M454 186 Q456 180 453 179 L452 186 Z"/>
+      </g>
+      <g fill="#ffc861">
+        <rect x="432" y="263" width="4" height="5"/><rect x="446" y="263" width="4" height="5"/>
+        <rect x="460" y="263" width="4" height="5"/><rect x="440" y="240" width="3" height="4"/>
+        <rect x="456" y="240" width="3" height="4"/><rect x="448" y="219" width="4" height="4"/>
+        <rect x="448" y="199" width="4" height="4" fill="#ffe28a"/>
+      </g>
+    </g>
+    <use href="#midTile" x="800"/>
+  </g>
+
+  <!-- 近景：ガードレール -->
+  <g class="scroll near">
+    <g id="railTile">
+      <rect x="0" y="352" width="800" height="22" fill="#2a1c30"/>
+      <g fill="#8b8794">
+        <rect x="48"  y="344" width="5" height="28"/><rect x="148" y="344" width="5" height="28"/>
+        <rect x="248" y="344" width="5" height="28"/><rect x="348" y="344" width="5" height="28"/>
+        <rect x="448" y="344" width="5" height="28"/><rect x="548" y="344" width="5" height="28"/>
+        <rect x="648" y="344" width="5" height="28"/><rect x="748" y="344" width="5" height="28"/>
+      </g>
+      <rect x="0" y="346" width="800" height="7" fill="#b9b5c2"/>
+      <rect x="0" y="346" width="800" height="2" fill="#e6e2ee"/>
+    </g>
+    <use href="#railTile" x="800"/>
+  </g>
+
+  <!-- 道路標識 -->
+  <g class="sign">
+    <g transform="translate(870,0)">
+      <rect x="-3" y="292" width="6" height="80" fill="#9a96a3"/>
+      <rect x="-58" y="236" width="116" height="62" rx="5" fill="#1d4fa3" stroke="#fff" stroke-width="2.5"/>
+      <text x="0" y="261" text-anchor="middle" font-size="17" fill="#fff" font-weight="bold">← 本能寺</text>
+      <text x="0" y="287" text-anchor="middle" font-size="17" fill="#fff" font-weight="bold">安土 →</text>
+    </g>
+  </g>
+
+  <!-- 道路 -->
+  <rect x="0" y="372" width="800" height="78" fill="url(#road)"/>
+  <rect x="0" y="372" width="800" height="3" fill="#8d8896"/>
+  <line x1="0" y1="430" x2="800" y2="430" stroke="#e8e2d0" stroke-width="5" stroke-dasharray="50 40">
+    <animate attributeName="stroke-dashoffset" from="0" to="90" dur="0.18s" repeatCount="indefinite"/>
+  </line>
+
+  <!-- スピード線（JSで生成） -->
+  <g id="speedLines" stroke="#fff" stroke-linecap="round"></g>
+
+  <!-- 影 -->
+  <ellipse cx="405" cy="400" rx="175" ry="8" fill="#000" opacity=".4"/>
+
+  <!-- ヘッドライトの光 -->
+  <polygon class="beam" points="573,265 800,215 800,345 573,282" fill="url(#beamGrad)"/>
+
+  <!-- ===== バイク & 信長 ===== -->
+  <g transform="translate(0,28)">
+    <g class="bounce">
+
+      <!-- 排気煙 -->
+      <g fill="#cfc6d6">
+        <circle class="puff" cx="236" cy="306" r="7" style="animation-delay:0s"/>
+        <circle class="puff" cx="236" cy="306" r="7" style="animation-delay:.22s"/>
+        <circle class="puff" cx="236" cy="306" r="7" style="animation-delay:.45s"/>
+        <circle class="puff" cx="236" cy="306" r="7" style="animation-delay:.67s"/>
+      </g>
+
+      <!-- バイク本体 -->
+      <g id="bike">
+        <!-- スイングアーム -->
+        <line x1="280" y1="322" x2="385" y2="306" stroke="#2c2c33" stroke-width="9" stroke-linecap="round"/>
+        <!-- フレーム -->
+        <path d="M500 238 L452 302 L385 306" fill="none" stroke="#2c2c33" stroke-width="8" stroke-linejoin="round"/>
+        <!-- 車輪 -->
+        <use href="#wheel" x="280" y="322"/>
+        <use href="#wheel" x="530" y="322"/>
+        <!-- ブレーキディスク -->
+        <circle cx="530" cy="322" r="13" fill="none" stroke="#aaa" stroke-width="2.5"/>
+        <!-- リアフェンダー -->
+        <path d="M228 304 A52 52 0 0 1 318 276" fill="none" stroke="#8f000c" stroke-width="7" stroke-linecap="round"/>
+        <!-- マフラー -->
+        <path d="M410 316 L305 316 L240 306" fill="none" stroke="url(#chrome)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M300 311 L246 302 L242 314 L298 322 Z" fill="url(#chrome)" stroke="#555" stroke-width=".8"/>
+        <!-- エンジン -->
+        <rect x="382" y="280" width="72" height="42" rx="7" fill="#3c3c45"/>
+        <g stroke="#6c6c78" stroke-width="2">
+          <line x1="390" y1="286" x2="446" y2="286"/>
+          <line x1="390" y1="292" x2="446" y2="292"/>
+          <line x1="390" y1="298" x2="446" y2="298"/>
+          <line x1="390" y1="304" x2="446" y2="304"/>
+        </g>
+        <circle cx="402" cy="313" r="7" fill="url(#chrome)"/>
+        <!-- テールカウル -->
+        <path d="M236 266 L304 258 L304 278 L248 284 Q236 278 236 266 Z" fill="url(#tankGrad)"/>
+        <rect x="232" y="266" width="7" height="8" rx="2" fill="#ff3030"/>
+        <!-- シート -->
+        <path d="M300 262 Q345 246 398 254 L398 268 L300 276 Z" fill="#15151a"/>
+        <!-- フロントフォーク -->
+        <line x1="530" y1="322" x2="500" y2="230" stroke="url(#chrome)" stroke-width="9" stroke-linecap="round"/>
+        <!-- フロントフェンダー -->
+        <path d="M492 302 A46 46 0 0 1 566 296" fill="none" stroke="#a5000e" stroke-width="7" stroke-linecap="round"/>
+        <!-- タンク -->
+        <path d="M390 258 Q398 226 445 226 Q488 228 496 250 L472 282 L394 282 Z" fill="url(#tankGrad)"/>
+        <path d="M405 240 Q425 231 455 233" fill="none" stroke="#ff9a9a" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+        <use href="#oda-mon" x="442" y="257" fill="#f2c200" stroke="#f2c200"/>
+        <!-- ハンドル -->
+        <line x1="502" y1="232" x2="476" y2="217" stroke="#1a1a1f" stroke-width="6" stroke-linecap="round"/>
+        <!-- カウル & ヘッドライト -->
+        <path d="M500 220 L538 226 Q552 244 540 264 L506 258 Z" fill="url(#tankGrad)"/>
+        <path d="M506 224 L530 228 L520 238 Z" fill="#7fb6e6" opacity=".7"/>
+        <ellipse cx="544" cy="245" rx="5" ry="11" fill="#fff4b0"/>
+        <ellipse cx="545" cy="245" rx="2.5" ry="7" fill="#fff"/>
+      </g>
+
+      <!-- 信長 -->
+      <g class="rider">
+
+        <!-- 旗指物（永楽通宝） -->
+        <line x1="382" y1="196" x2="348" y2="62" stroke="#4a2e14" stroke-width="4" stroke-linecap="round"/>
+        <path fill="url(#flagGrad)" stroke="#a87a00" stroke-width="1">
+          <animate attributeName="d" dur="0.6s" repeatCount="indefinite"
+            values="M350 70 L300 80 C296 110 306 140 300 182 L376 170 Z;
+                    M350 70 L298 82 C288 115 302 150 294 180 L376 170 Z;
+                    M350 70 L301 79 C306 108 292 145 303 184 L376 170 Z;
+                    M350 70 L300 80 C296 110 306 140 300 182 L376 170 Z"/>
+        </path>
+        <g transform="translate(335,124) rotate(-12)" font-size="8" fill="#1a1a1a" text-anchor="middle" font-weight="bold">
+          <circle r="18" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+          <circle r="15" fill="none" stroke="#1a1a1a" stroke-width="1"/>
+          <rect x="-4.5" y="-4.5" width="9" height="9" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+          <text x="0" y="-6.5">永</text>
+          <text x="0" y="13">楽</text>
+          <text x="10" y="3">通</text>
+          <text x="-10" y="3">宝</text>
+        </g>
+
+        <!-- 南蛮マント -->
+        <path fill="url(#capeGrad)" stroke="#d4a017" stroke-width="1.6" stroke-linejoin="round">
+          <animate attributeName="d" dur="0.5s" repeatCount="indefinite"
+            values="M396 178 C360 168 300 168 240 178 C220 190 210 205 205 220 C230 214 245 228 250 240 C275 228 300 238 315 250 C335 235 350 240 366 246 Z;
+                    M396 178 C360 170 300 176 245 190 C228 205 222 222 220 238 C242 228 258 240 262 252 C285 238 305 246 318 256 C336 240 352 244 366 246 Z;
+                    M396 178 C360 166 300 162 236 170 C214 180 200 196 196 210 C222 206 238 218 244 230 C270 220 296 232 312 244 C332 230 350 236 366 246 Z;
+                    M396 178 C360 168 300 168 240 178 C220 190 210 205 205 220 C230 214 245 228 250 240 C275 228 300 238 315 250 C335 235 350 240 366 246 Z"/>
+        </path>
+
+        <!-- 脚 -->
+        <line x1="360" y1="262" x2="438" y2="282" stroke="#24242b" stroke-width="27" stroke-linecap="round"/>
+        <line x1="438" y1="282" x2="430" y2="322" stroke="#2e2e36" stroke-width="19" stroke-linecap="round"/>
+        <g stroke="#d4a017" stroke-width="1.5">
+          <line x1="427" y1="292" x2="441" y2="295"/>
+          <line x1="425" y1="302" x2="439" y2="305"/>
+          <line x1="424" y1="312" x2="438" y2="315"/>
+        </g>
+        <ellipse cx="440" cy="328" rx="15" ry="7" fill="#101014"/>
+
+        <!-- 胴（黒漆の鎧） -->
+        <path d="M338 262 L372 178 Q398 170 424 182 L404 266 Z" fill="url(#lacquer)"/>
+        <g clip-path="url(#torsoClip)" stroke="#c4161f" stroke-width="3">
+          <line x1="320" y1="192" x2="440" y2="198"/>
+          <line x1="320" y1="205" x2="440" y2="211"/>
+          <line x1="320" y1="218" x2="440" y2="224"/>
+          <line x1="320" y1="231" x2="440" y2="237"/>
+          <line x1="320" y1="244" x2="440" y2="250"/>
+          <line x1="320" y1="257" x2="440" y2="263"/>
+        </g>
+        <use href="#oda-mon" x="398" y="214" fill="#d4a017" stroke="#d4a017" transform="rotate(10 398 214)"/>
+
+        <!-- 草摺 -->
+        <path d="M334 254 L404 262 L410 292 L328 284 Z" fill="#8a0010"/>
+        <g stroke="#2a0005" stroke-width="2">
+          <line x1="352" y1="257" x2="350" y2="287"/>
+          <line x1="370" y1="259" x2="369" y2="289"/>
+          <line x1="388" y1="261" x2="389" y2="291"/>
+        </g>
+        <g stroke="#f2c200" stroke-width="1.2" opacity=".85">
+          <line x1="332" y1="266" x2="406" y2="273"/>
+          <line x1="330" y1="276" x2="408" y2="283"/>
+        </g>
+
+        <!-- 首 -->
+        <line x1="414" y1="184" x2="426" y2="162" stroke="#efc08a" stroke-width="13" stroke-linecap="round"/>
+
+        <!-- 鉢巻のなびき -->
+        <path fill="#d0101c">
+          <animate attributeName="d" dur="0.35s" repeatCount="indefinite"
+            values="M415 136 Q398 130 380 136 Q396 140 414 142 Z;
+                    M415 136 Q398 126 382 128 Q396 136 414 142 Z;
+                    M415 136 Q398 130 380 136 Q396 140 414 142 Z"/>
+        </path>
+        <path fill="#b00814">
+          <animate attributeName="d" dur="0.42s" repeatCount="indefinite"
+            values="M415 138 Q400 142 384 150 Q400 148 414 143 Z;
+                    M415 138 Q400 146 386 157 Q400 150 414 143 Z;
+                    M415 138 Q400 142 384 150 Q400 148 414 143 Z"/>
+        </path>
+
+        <!-- 頭 -->
+        <ellipse cx="432" cy="148" rx="18" ry="20" fill="#f1c48f"/>
+        <!-- 髪（後ろ） -->
+        <path d="M417 134 Q410 148 415 162 Q418 167 423 167 Q421 158 424 148 Q425 140 421 134 Z" fill="#111"/>
+        <!-- 茶筅髷 -->
+        <path d="M421 131 Q412 123 400 121 L398 126 Q409 128 418 135 Z" fill="#111"/>
+        <path d="M402 121 L392 116 L394 123 Z M401 124 L390 125 L397 129 Z" fill="#111"/>
+        <circle cx="417" cy="131" r="2.4" fill="#d0101c"/>
+        <!-- 鉢巻 -->
+        <path d="M416 134 Q432 128 448 133 L448 139 Q432 134 416 140 Z" fill="#d0101c"/>
+        <!-- 耳 -->
+        <ellipse cx="425" cy="151" rx="3.5" ry="5" fill="#eab884" stroke="#b07a4a" stroke-width=".8"/>
+        <!-- 眉・目 -->
+        <path d="M437 142 L450 145.5" stroke="#111" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M439 149 Q445 146 450 149.5" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="446" cy="149" r="1.3" fill="#111"/>
+        <!-- 鼻 -->
+        <path d="M449 146 L456 155 L449 157 Z" fill="#f1c48f" stroke="#b07a4a" stroke-width=".8" stroke-linejoin="round"/>
+        <!-- 髭 -->
+        <path d="M441 161 Q448 157 456 160 Q450 160 447 163 Z" fill="#111"/>
+        <path d="M441 161 Q437 163 436 167" fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M446 165 L452 163.5" stroke="#6b2a1f" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M444 168 L447 175 L450 167 Z" fill="#111"/>
+
+        <!-- マント留め -->
+        <circle cx="402" cy="181" r="4" fill="#f2c200" stroke="#8a6500" stroke-width="1"/>
+
+        <!-- 腕 -->
+        <line x1="412" y1="192" x2="448" y2="214" stroke="#1d1d24" stroke-width="16" stroke-linecap="round"/>
+        <line x1="448" y1="214" x2="478" y2="219" stroke="#1d1d24" stroke-width="13" stroke-linecap="round"/>
+        <g stroke="#d4a017" stroke-width="1.2">
+          <line x1="455" y1="210" x2="453" y2="222"/>
+          <line x1="465" y1="212" x2="463" y2="224"/>
+        </g>
+        <circle cx="481" cy="220" r="7" fill="#f1c48f"/>
+        <!-- 袖 -->
+        <path d="M398 178 L426 184 L421 214 L393 208 Z" fill="#a8000f" stroke="#5a0007" stroke-width="1"/>
+        <g stroke="#f2c200" stroke-width="1.2">
+          <line x1="397" y1="186" x2="424" y2="192"/>
+          <line x1="396" y1="194" x2="423" y2="200"/>
+          <line x1="395" y1="202" x2="422" y2="208"/>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- 吹き出し -->
+  <g class="bubble">
+    <path d="M488 62 h120 a12 12 0 0 1 12 12 v26 a12 12 0 0 1 -12 12 h-90 l-22 24 l4 -24 h-12 a12 12 0 0 1 -12 -12 v-26 a12 12 0 0 1 12 -12 Z"
+          fill="#fffaf0" stroke="#2a1a10" stroke-width="2"/>
+    <text x="548" y="95" text-anchor="middle" font-size="21" font-weight="bold" fill="#2a1a10">で、あるか。</text>
+  </g>
+
+  <!-- 桜吹雪（JSで生成） -->
+  <g id="petals" fill="#ffc4d8"></g>
+
+  <!-- タイトル -->
+  <g font-weight="bold">
+    <text x="28" y="58" font-size="40" fill="#f6d27a" stroke="#3a1206" stroke-width="5" paint-order="stroke" letter-spacing="6">天下布武</text>
+    <text x="30" y="86" font-size="15" fill="#fbe8c8" stroke="#3a1206" stroke-width="3" paint-order="stroke" letter-spacing="3">― 第六天魔王、爆走す ―</text>
+  </g>
+</svg>
+
+<div class="hint">クリックで一時停止／再開</div>
+
+<script>
+(() => {
+  const NS = "http://www.w3.org/2000/svg";
+  const rand = (a, b) => a + Math.random() * (b - a);
+
+  // スピード線
+  const speed = document.getElementById("speedLines");
+  for (let i = 0; i < 14; i++) {
+    const y = rand(150, 370);
+    const len = rand(50, 150);
+    const l = document.createElementNS(NS, "line");
+    l.setAttribute("x1", 820);
+    l.setAttribute("x2", 820 + len);
+    l.setAttribute("y1", y);
+    l.setAttribute("y2", y);
+    l.setAttribute("stroke-width", rand(1, 2.5).toFixed(1));
+    l.setAttribute("opacity", rand(.15, .45).toFixed(2));
+    l.setAttribute("class", "speed");
+    const dur = rand(.6, 1.2);
+    l.style.animationDuration = dur + "s";
+    l.style.animationDelay = (-rand(0, dur)) + "s";
+    speed.appendChild(l);
+  }
+
+  // 桜の花びら
+  const petals = document.getElementById("petals");
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElementNS(NS, "path");
+    const s = rand(.7, 1.4);
+    p.setAttribute("d", `M0 0 C${4*s} ${-5*s} ${10*s} ${-2*s} ${9*s} ${3*s} C${7*s} ${7*s} ${2*s} ${6*s} 0 0 Z`);
+    p.setAttribute("class", "petal");
+    p.setAttribute("opacity", rand(.6, .95).toFixed(2));
+    p.style.setProperty("--x", rand(80, 1100).toFixed(0) + "px");
+    p.style.setProperty("--r", (rand(360, 1080) * (Math.random() < .5 ? -1 : 1)).toFixed(0) + "deg");
+    const dur = rand(4, 8);
+    p.style.animationDuration = dur + "s";
+    p.style.animationDelay = (-rand(0, dur)) + "s";
+    petals.appendChild(p);
+  }
+
+  // クリックで一時停止（CSSアニメ + SMIL）
+  const svg = document.getElementById("stage");
+  svg.addEventListener("click", () => {
+    const paused = svg.classList.toggle("paused");
+    paused ? svg.pauseAnimations() : svg.unpauseAnimations();
+  });
+})();
+</script>
+</body>
+</html>

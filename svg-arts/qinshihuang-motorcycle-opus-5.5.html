@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>始皇驾到 · 秦始皇骑摩托</title>
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: #0d0812;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  svg {
+    width: 100vw;
+    height: 100vh;
+    display: block;
+  }
+  .kai { font-family: "KaiTi", "STKaiti", "楷体", "Kaiti SC", serif; font-weight: bold; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 渐变 -->
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1446"/>
+      <stop offset="0.45" stop-color="#7b2f6b"/>
+      <stop offset="0.75" stop-color="#e0605e"/>
+      <stop offset="1" stop-color="#f9b66b"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff3c4"/>
+      <stop offset="0.6" stop-color="#ffd27a"/>
+      <stop offset="1" stop-color="#ff8a5c"/>
+    </radialGradient>
+    <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffd27a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="plain" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a5532"/>
+      <stop offset="1" stop-color="#5e3820"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe082"/>
+      <stop offset="0.5" stop-color="#d4a017"/>
+      <stop offset="1" stop-color="#8d6608"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff6c8" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#fff6c8" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0.6" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.55"/>
+    </radialGradient>
+
+    <!-- 远山 -->
+    <g id="mountains">
+      <path d="M0,380 L80,330 L160,360 L260,290 L360,350 L450,310 L560,370 L660,300 L760,345 L860,280 L960,350 L1060,320 L1200,380 L1200,480 L0,480 Z" fill="#4b2752" opacity="0.9"/>
+    </g>
+
+    <!-- 长城 -->
+    <g id="greatwall">
+      <path d="M0,400 Q150,340 300,380 T600,370 T900,390 T1200,400 L1200,480 L0,480 Z" fill="#3a1f40"/>
+      <path d="M0,400 Q150,340 300,380 T600,370 T900,390 T1200,400" fill="none" stroke="#24132b" stroke-width="14"/>
+      <path d="M0,391 Q150,331 300,371 T600,361 T900,381 T1200,391" fill="none" stroke="#24132b" stroke-width="7" stroke-dasharray="7 6"/>
+      <g fill="#24132b">
+        <rect x="135" y="328" width="30" height="42"/>
+        <rect x="132" y="322" width="7" height="8"/><rect x="146" y="322" width="7" height="8"/><rect x="160" y="322" width="7" height="8"/>
+        <rect x="435" y="370" width="30" height="42"/>
+        <rect x="432" y="364" width="7" height="8"/><rect x="446" y="364" width="7" height="8"/><rect x="460" y="364" width="7" height="8"/>
+        <rect x="735" y="313" width="30" height="42"/>
+        <rect x="732" y="307" width="7" height="8"/><rect x="746" y="307" width="7" height="8"/><rect x="760" y="307" width="7" height="8"/>
+        <rect x="1035" y="390" width="30" height="42"/>
+        <rect x="1032" y="384" width="7" height="8"/><rect x="1046" y="384" width="7" height="8"/><rect x="1060" y="384" width="7" height="8"/>
+      </g>
+      <g fill="#ffb74d" opacity="0.7">
+        <rect x="146" y="340" width="8" height="10" rx="4"/>
+        <rect x="746" y="325" width="8" height="10" rx="4"/>
+      </g>
+    </g>
+
+    <!-- 云 -->
+    <g id="clouds" fill="#ffd9c0" opacity="0.35">
+      <g><ellipse cx="150" cy="120" rx="70" ry="16"/><ellipse cx="190" cy="108" rx="40" ry="16"/></g>
+      <g><ellipse cx="560" cy="80" rx="90" ry="14"/><ellipse cx="520" cy="70" rx="45" ry="14"/></g>
+      <g><ellipse cx="930" cy="150" rx="80" ry="13"/><ellipse cx="960" cy="140" rx="38" ry="12"/></g>
+    </g>
+
+    <!-- 兵马俑 -->
+    <g id="warrior">
+      <line x1="16" y1="-62" x2="16" y2="0" stroke="#4e2a14" stroke-width="2.5"/>
+      <path d="M13,-66 L16,-74 L19,-66 Z" fill="#9e9e9e"/>
+      <path d="M-12,-12 L12,-12 L14,0 L-14,0 Z" fill="#7d4524"/>
+      <rect x="-10" y="-34" width="20" height="24" rx="3" fill="#9c5b34"/>
+      <g stroke="#6d3a1c" stroke-width="1.5">
+        <line x1="-10" y1="-28" x2="10" y2="-28"/>
+        <line x1="-10" y1="-22" x2="10" y2="-22"/>
+        <line x1="-10" y1="-16" x2="10" y2="-16"/>
+      </g>
+      <rect x="-14" y="-32" width="5" height="18" rx="2" fill="#9c5b34"/>
+      <path d="M9,-32 L16,-42 L19,-39 L13,-29 Z" fill="#9c5b34"/>
+      <circle cx="0" cy="-42" r="7.5" fill="#b0703f"/>
+      <circle cx="3" cy="-50" r="3.5" fill="#7d4524"/>
+    </g>
+    <g id="roadside">
+      <use href="#warrior" transform="translate(120,522) scale(1.1)"/>
+      <use href="#warrior" transform="translate(190,518) scale(1.05)"/>
+      <use href="#warrior" transform="translate(470,524) scale(1.15)"/>
+      <use href="#warrior" transform="translate(800,520) scale(1.1)"/>
+      <use href="#warrior" transform="translate(870,517) scale(1.0)"/>
+      <use href="#warrior" transform="translate(1080,523) scale(1.12)"/>
+      <g fill="#4f6b2a">
+        <ellipse cx="320" cy="530" rx="22" ry="9"/>
+        <ellipse cx="640" cy="528" rx="18" ry="8"/>
+        <ellipse cx="980" cy="531" rx="24" ry="9"/>
+      </g>
+      <g fill="#5a3a24">
+        <ellipse cx="380" cy="500" rx="8" ry="3"/>
+        <ellipse cx="720" cy="490" rx="10" ry="3"/>
+        <ellipse cx="1150" cy="505" rx="7" ry="3"/>
+      </g>
+    </g>
+
+    <!-- 冕旒：一串珠子 -->
+    <g id="liu">
+      <line x1="0" y1="0" x2="0" y2="44" stroke="#3b2a10" stroke-width="1"/>
+      <circle cy="8" r="2.6" fill="#e53935"/>
+      <circle cy="17" r="2.6" fill="#fdd835"/>
+      <circle cy="26" r="2.6" fill="#43a047"/>
+      <circle cy="35" r="2.6" fill="#ffffff"/>
+      <circle cy="43" r="2.6" fill="#1e88e5"/>
+    </g>
+
+    <!-- 车轮 -->
+    <g id="wheel">
+      <circle r="56" fill="#141414"/>
+      <circle r="51" fill="none" stroke="#3a3a3a" stroke-width="4" stroke-dasharray="7 6"/>
+      <circle r="42" fill="#262626"/>
+      <circle r="38" fill="none" stroke="#d4a017" stroke-width="4"/>
+      <g stroke="#e0e0e0" stroke-width="2">
+        <line x1="-37" y1="0" x2="37" y2="0"/>
+        <line x1="-37" y1="0" x2="37" y2="0" transform="rotate(30)"/>
+        <line x1="-37" y1="0" x2="37" y2="0" transform="rotate(60)"/>
+        <line x1="-37" y1="0" x2="37" y2="0" transform="rotate(90)"/>
+        <line x1="-37" y1="0" x2="37" y2="0" transform="rotate(120)"/>
+        <line x1="-37" y1="0" x2="37" y2="0" transform="rotate(150)"/>
+      </g>
+      <circle r="10" fill="url(#gold)" stroke="#5d4300" stroke-width="1.5"/>
+      <circle r="3" fill="#5d4300"/>
+    </g>
+  </defs>
+
+  <!-- ========== 背景 ========== -->
+  <rect width="1200" height="600" fill="url(#sky)"/>
+
+  <circle cx="880" cy="330" r="190" fill="url(#sunGlow)">
+    <animate attributeName="r" values="180;200;180" dur="4s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="880" cy="330" r="105" fill="url(#sun)"/>
+
+  <g>
+    <use href="#clouds"/>
+    <use href="#clouds" x="1200"/>
+    <animateTransform attributeName="transform" type="translate" from="0 0" to="-1200 0" dur="60s" repeatCount="indefinite"/>
+  </g>
+
+  <g>
+    <use href="#mountains"/>
+    <use href="#mountains" x="1200"/>
+    <animateTransform attributeName="transform" type="translate" from="0 0" to="-1200 0" dur="30s" repeatCount="indefinite"/>
+  </g>
+
+  <g>
+    <use href="#greatwall"/>
+    <use href="#greatwall" x="1200"/>
+    <animateTransform attributeName="transform" type="translate" from="0 0" to="-1200 0" dur="10s" repeatCount="indefinite"/>
+  </g>
+
+  <rect x="0" y="468" width="1200" height="80" fill="url(#plain)"/>
+
+  <g>
+    <use href="#roadside"/>
+    <use href="#roadside" x="1200"/>
+    <animateTransform attributeName="transform" type="translate" from="0 0" to="-1200 0" dur="2s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- 道路 -->
+  <rect x="0" y="540" width="1200" height="60" fill="#2a2a2e"/>
+  <line x1="0" y1="542" x2="1200" y2="542" stroke="#e0c070" stroke-width="3"/>
+  <line x1="0" y1="578" x2="1200" y2="578" stroke="#f5f5f5" stroke-width="5" stroke-dasharray="50 50">
+    <animate attributeName="stroke-dashoffset" from="0" to="100" dur="0.1667s" repeatCount="indefinite"/>
+  </line>
+
+  <!-- 速度线 -->
+  <g stroke="#fff" stroke-linecap="round" opacity="0.35">
+    <g><line x1="0" y1="160" x2="180" y2="160" stroke-width="2"/>
+      <animateTransform attributeName="transform" type="translate" from="1300 0" to="-300 0" dur="0.7s" repeatCount="indefinite"/></g>
+    <g><line x1="0" y1="230" x2="130" y2="230" stroke-width="3"/>
+      <animateTransform attributeName="transform" type="translate" from="1300 0" to="-300 0" dur="0.9s" begin="0.3s" repeatCount="indefinite"/></g>
+    <g><line x1="0" y1="340" x2="220" y2="340" stroke-width="2"/>
+      <animateTransform attributeName="transform" type="translate" from="1300 0" to="-300 0" dur="0.6s" begin="0.15s" repeatCount="indefinite"/></g>
+    <g><line x1="0" y1="430" x2="160" y2="430" stroke-width="2.5"/>
+      <animateTransform attributeName="transform" type="translate" from="1300 0" to="-300 0" dur="0.8s" begin="0.5s" repeatCount="indefinite"/></g>
+    <g><line x1="0" y1="120" x2="100" y2="120" stroke-width="1.5"/>
+      <animateTransform attributeName="transform" type="translate" from="1300 0" to="-300 0" dur="1s" begin="0.2s" repeatCount="indefinite"/></g>
+  </g>
+
+  <!-- 扬尘 -->
+  <g fill="#c8a27a">
+    <circle cx="410" cy="552" r="4" opacity="0.5">
+      <animate attributeName="cx" from="410" to="250" dur="0.8s" repeatCount="indefinite"/>
+      <animate attributeName="cy" from="552" to="530" dur="0.8s" repeatCount="indefinite"/>
+      <animate attributeName="r" from="4" to="24" dur="0.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" from="0.55" to="0" dur="0.8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="410" cy="552" r="4" opacity="0">
+      <animate attributeName="cx" from="410" to="250" dur="0.8s" begin="0.27s" repeatCount="indefinite"/>
+      <animate attributeName="cy" from="555" to="525" dur="0.8s" begin="0.27s" repeatCount="indefinite"/>
+      <animate attributeName="r" from="4" to="20" dur="0.8s" begin="0.27s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" from="0.55" to="0" dur="0.8s" begin="0.27s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="410" cy="552" r="4" opacity="0">
+      <animate attributeName="cx" from="410" to="250" dur="0.8s" begin="0.53s" repeatCount="indefinite"/>
+      <animate attributeName="cy" from="550" to="535" dur="0.8s" begin="0.53s" repeatCount="indefinite"/>
+      <animate attributeName="r" from="4" to="26" dur="0.8s" begin="0.53s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" from="0.55" to="0" dur="0.8s" begin="0.53s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- 阴影 -->
+  <ellipse cx="620" cy="562" rx="230" ry="9" fill="#000" opacity="0.35">
+    <animate attributeName="rx" values="230;230;200;200;230;230" keyTimes="0;0.6;0.68;0.82;0.9;1" dur="8s" repeatCount="indefinite"/>
+  </ellipse>
+
+  <!-- ========== 摩托 + 始皇（整体：周期性翘头） ========== -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate"
+      values="0 470 560; 0 470 560; -13 470 560; -11 470 560; -13 470 560; 0 470 560; 0 470 560"
+      keyTimes="0; 0.6; 0.67; 0.74; 0.82; 0.9; 1" dur="8s" repeatCount="indefinite"/>
+
+    <!-- 尾气 -->
+    <g fill="#9e9e9e">
+      <circle cx="398" cy="508" r="4" opacity="0">
+        <animate attributeName="cx" from="398" to="290" dur="0.9s" repeatCount="indefinite"/>
+        <animate attributeName="cy" from="508" to="485" dur="0.9s" repeatCount="indefinite"/>
+        <animate attributeName="r" from="4" to="20" dur="0.9s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" from="0.7" to="0" dur="0.9s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="398" cy="508" r="4" opacity="0">
+        <animate attributeName="cx" from="398" to="290" dur="0.9s" begin="0.3s" repeatCount="indefinite"/>
+        <animate attributeName="cy" from="508" to="490" dur="0.9s" begin="0.3s" repeatCount="indefinite"/>
+        <animate attributeName="r" from="4" to="17" dur="0.9s" begin="0.3s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" from="0.7" to="0" dur="0.9s" begin="0.3s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="398" cy="508" r="4" opacity="0">
+        <animate attributeName="cx" from="398" to="290" dur="0.9s" begin="0.6s" repeatCount="indefinite"/>
+        <animate attributeName="cy" from="508" to="480" dur="0.9s" begin="0.6s" repeatCount="indefinite"/>
+        <animate attributeName="r" from="4" to="22" dur="0.9s" begin="0.6s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" from="0.7" to="0" dur="0.9s" begin="0.6s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <!-- 车轮（不随车身颠簸） -->
+    <g transform="translate(470,505)">
+      <g>
+        <use href="#wheel"/>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="0.575s" repeatCount="indefinite"/>
+      </g>
+    </g>
+    <g transform="translate(770,505)">
+      <g>
+        <use href="#wheel"/>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="0.575s" repeatCount="indefinite"/>
+      </g>
+    </g>
+
+    <!-- 车身 + 人：颠簸 -->
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 0; 0 -3; 0 1; 0 0" dur="0.35s" repeatCount="indefinite"/>
+
+      <!-- 车灯光束 -->
+      <path d="M735,384 L1200,300 L1200,500 L735,402 Z" fill="url(#beam)">
+        <animate attributeName="opacity" values="0.85;1;0.75;1;0.85" dur="0.5s" repeatCount="indefinite"/>
+      </path>
+
+      <!-- 旗杆 + 秦旗 -->
+      <line x1="434" y1="462" x2="421" y2="214" stroke="#3e2723" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="421" cy="212" r="6" fill="url(#gold)"/>
+      <path fill="#151515" stroke="#b71c1c" stroke-width="3"
+        d="M423,230 Q393,218 363,232 Q338,244 308,230 L312,296 Q342,310 366,296 Q396,282 425,296 Z">
+        <animate attributeName="d" dur="0.6s" repeatCount="indefinite" values="
+          M423,230 Q393,218 363,232 Q338,244 308,230 L312,296 Q342,310 366,296 Q396,282 425,296 Z;
+          M423,230 Q393,244 363,230 Q338,216 306,236 L310,302 Q342,284 366,298 Q396,312 425,296 Z;
+          M423,230 Q395,224 365,226 Q336,230 309,222 L313,288 Q340,294 368,292 Q396,290 425,296 Z;
+          M423,230 Q393,218 363,232 Q338,244 308,230 L312,296 Q342,310 366,296 Q396,282 425,296 Z"/>
+      </path>
+      <text x="366" y="276" class="kai" font-size="38" fill="#e8b923" text-anchor="middle">秦
+        <animate attributeName="y" values="276;280;272;276" dur="0.6s" repeatCount="indefinite"/>
+      </text>
+
+      <!-- 披风 -->
+      <path fill="#b71c1c" d="M592,318 Q520,300 450,320 Q410,330 368,312 Q400,350 440,360 Q500,370 562,372 Z">
+        <animate attributeName="d" dur="0.55s" repeatCount="indefinite" values="
+          M592,318 Q520,300 450,320 Q410,330 368,312 Q400,350 440,360 Q500,370 562,372 Z;
+          M592,318 Q520,310 455,300 Q415,295 372,330 Q405,356 445,352 Q505,365 562,372 Z;
+          M592,318 Q525,295 450,332 Q405,346 366,300 Q395,346 440,366 Q500,374 562,372 Z;
+          M592,318 Q520,300 450,320 Q410,330 368,312 Q400,350 440,360 Q500,370 562,372 Z"/>
+      </path>
+      <path fill="#7f0000" opacity="0.6" d="M592,322 Q540,330 500,345 Q470,355 440,358 Q500,368 562,372 Z"/>
+
+      <!-- 后挡泥板 -->
+      <path d="M408,494 A63,63 0 0 1 501,450" fill="none" stroke="url(#gold)" stroke-width="10" stroke-linecap="round"/>
+      <!-- 尾灯 -->
+      <rect x="400" y="480" width="10" height="8" rx="2" fill="#ff1744">
+        <animate attributeName="opacity" values="1;0.4;1" dur="1s" repeatCount="indefinite"/>
+      </rect>
+
+      <!-- 后摆衣袍 -->
+      <path fill="#1a1a1a" stroke="#b71c1c" stroke-width="2" d="M538,420 Q505,445 476,470 Q500,478 525,462 Q545,452 562,442 Z">
+        <animate attributeName="d" dur="0.4s" repeatCount="indefinite" values="
+          M538,420 Q505,445 476,470 Q500,478 525,462 Q545,452 562,442 Z;
+          M538,420 Q500,440 468,458 Q495,472 522,458 Q545,450 562,442 Z;
+          M538,420 Q505,445 476,470 Q500,478 525,462 Q545,452 562,442 Z"/>
+      </path>
+
+      <!-- 减震 + 摇臂 -->
+      <line x1="505" y1="436" x2="522" y2="490" stroke="#cfd8dc" stroke-width="6"/>
+      <line x1="470" y1="505" x2="586" y2="490" stroke="#222" stroke-width="10" stroke-linecap="round"/>
+
+      <!-- 排气管 -->
+      <path d="M650,495 Q620,524 540,517 L405,508" fill="none" stroke="#cfd8dc" stroke-width="12" stroke-linecap="round"/>
+      <path d="M640,505 Q615,526 540,522 L410,514" fill="none" stroke="#90a4ae" stroke-width="3"/>
+      <ellipse cx="400" cy="508" rx="4" ry="7" fill="#222"/>
+
+      <!-- 发动机 -->
+      <rect x="585" y="440" width="80" height="60" rx="10" fill="#3a3a3a" stroke="#1b1b1b" stroke-width="2"/>
+      <g stroke="#7a7a7a" stroke-width="3">
+        <line x1="595" y1="450" x2="655" y2="450"/>
+        <line x1="595" y1="458" x2="655" y2="458"/>
+        <line x1="595" y1="466" x2="655" y2="466"/>
+        <line x1="595" y1="474" x2="655" y2="474"/>
+      </g>
+      <circle cx="612" cy="487" r="14" fill="#cfd8dc" stroke="#78909c" stroke-width="2"/>
+      <circle cx="612" cy="487" r="5" fill="url(#gold)"/>
+
+      <!-- 车架 -->
+      <path d="M495,428 L600,425 L705,385" fill="none" stroke="#222" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M705,390 L665,495 L585,495" fill="none" stroke="#222" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+
+      <!-- 座椅 -->
+      <path d="M488,430 Q515,410 592,418 L594,430 L492,436 Z" fill="#1b1b1b"/>
+
+      <!-- 油箱 -->
+      <path d="M592,426 Q598,388 648,384 Q698,382 708,398 Q704,428 642,432 Z" fill="url(#gold)" stroke="#6d4c00" stroke-width="2"/>
+      <path d="M612,400 Q640,389 682,391" fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round"/>
+      <text x="680" y="420" class="kai" font-size="22" fill="#8b0000" text-anchor="middle">秦</text>
+
+      <!-- 前叉 -->
+      <line x1="699" y1="388" x2="765" y2="505" stroke="#cfd8dc" stroke-width="6" stroke-linecap="round"/>
+      <line x1="708" y1="384" x2="774" y2="502" stroke="#b0bec5" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="770" cy="505" r="6" fill="#555"/>
+
+      <!-- 前挡泥板 -->
+      <path d="M711,483 A63,63 0 0 1 825,473" fill="none" stroke="url(#gold)" stroke-width="9" stroke-linecap="round"/>
+
+      <!-- 车灯 -->
+      <circle cx="728" cy="392" r="15" fill="#cfd8dc" stroke="#78909c" stroke-width="2"/>
+      <circle cx="731" cy="392" r="10" fill="#fff59d">
+        <animate attributeName="fill" values="#fff59d;#ffffff;#fff59d" dur="0.5s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- ===== 秦始皇 ===== -->
+      <!-- 腿 -->
+      <path d="M535,402 L568,398 L648,430 L642,455 L548,440 Z" fill="#1a1a1a"/>
+      <line x1="548" y1="440" x2="642" y2="455" stroke="#b71c1c" stroke-width="4"/>
+      <path d="M628,438 L652,446 L628,500 L606,496 Z" fill="#1a1a1a"/>
+      <path d="M600,492 L632,494 L641,509 L598,509 Z" fill="#3e2723"/>
+
+      <!-- 躯干 -->
+      <path d="M530,418 Q522,365 565,318 Q590,300 612,312 Q628,345 595,418 Z" fill="#1a1a1a"/>
+      <!-- 金色云纹 -->
+      <g fill="none" stroke="#d4a017" stroke-width="2" opacity="0.85">
+        <path d="M548,370 q8,-10 16,0 t16,0"/>
+        <path d="M556,352 q7,-9 14,0 t14,0"/>
+        <circle cx="572" cy="385" r="5"/>
+      </g>
+      <!-- 交领 -->
+      <path d="M596,312 L606,345 L618,316" fill="none" stroke="#b71c1c" stroke-width="5" stroke-linejoin="round"/>
+      <!-- 腰带 + 玉佩 -->
+      <path d="M532,398 Q562,388 598,396" fill="none" stroke="#b71c1c" stroke-width="9"/>
+      <line x1="565" y1="394" x2="565" y2="414" stroke="#2e7d32" stroke-width="2"/>
+      <circle cx="565" cy="417" r="5" fill="#66bb6a" stroke="#1b5e20" stroke-width="1.5"/>
+
+      <!-- 脖子 -->
+      <rect x="600" y="292" width="14" height="24" fill="#e8b98a"/>
+
+      <!-- 头 -->
+      <circle cx="612" cy="278" r="24" fill="#f1c896"/>
+      <path d="M633,272 L642,285 L632,288 Z" fill="#f1c896"/>
+      <!-- 头发 -->
+      <path d="M590,280 Q586,256 612,254 Q630,254 634,264 L602,268 Q597,280 601,294 Z" fill="#111"/>
+      <ellipse cx="604" cy="281" rx="4" ry="6" fill="#d9a877"/>
+      <!-- 眉 -->
+      <path d="M614,260 L638,265" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+      <!-- 墨镜 -->
+      <line x1="614" y1="271" x2="603" y2="273" stroke="#0d0d0d" stroke-width="3"/>
+      <path d="M614,268 L641,268 L640,278 Q631,285 622,280 L616,274 Z" fill="#0d0d0d"/>
+      <line x1="625" y1="271" x2="633" y2="271" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.8">
+        <animate attributeName="opacity" values="0.2;0.9;0.2" dur="1.6s" repeatCount="indefinite"/>
+      </line>
+      <!-- 胡须 -->
+      <path d="M622,292 Q632,286 641,291 Q634,291 628,296 Z" fill="#111"/>
+      <path d="M609,293 Q625,302 638,297 Q640,318 626,338 Q620,324 611,310 Z" fill="#151515">
+        <animate attributeName="d" dur="0.45s" repeatCount="indefinite" values="
+          M609,293 Q625,302 638,297 Q640,318 626,338 Q620,324 611,310 Z;
+          M609,293 Q625,302 638,297 Q636,320 620,337 Q616,322 611,310 Z;
+          M609,293 Q625,302 638,297 Q640,318 626,338 Q620,324 611,310 Z"/>
+      </path>
+
+      <!-- 冕冠 -->
+      <path d="M594,262 L597,244 L628,244 L632,262 Z" fill="#111"/>
+      <line x1="595" y1="256" x2="631" y2="256" stroke="#d4a017" stroke-width="3"/>
+      <line x1="586" y1="251" x2="642" y2="251" stroke="#d4a017" stroke-width="3"/>
+      <circle cx="586" cy="251" r="3.5" fill="#ffe082"/>
+      <circle cx="642" cy="251" r="3.5" fill="#ffe082"/>
+      <path d="M570,237 L656,241 L656,248 L570,244 Z" fill="#111" stroke="#b71c1c" stroke-width="1.5"/>
+      <!-- 旒：随风后摆 -->
+      <g>
+        <use href="#liu" x="649" y="248"/>
+        <use href="#liu" x="654" y="248"/>
+        <animateTransform attributeName="transform" type="rotate" values="16 654 248; 34 654 248; 16 654 248" dur="0.5s" repeatCount="indefinite"/>
+      </g>
+      <g>
+        <use href="#liu" x="572" y="244"/>
+        <use href="#liu" x="577" y="244"/>
+        <animateTransform attributeName="transform" type="rotate" values="28 574 244; 46 574 244; 28 574 244" dur="0.5s" begin="0.12s" repeatCount="indefinite"/>
+      </g>
+
+      <!-- 手臂（宽袖） -->
+      <path d="M586,318 Q622,318 640,342 L652,356 Q640,372 620,370 Q598,360 586,342 Z" fill="#222"/>
+      <path d="M640,370 L654,354" stroke="#b71c1c" stroke-width="5" stroke-linecap="round"/>
+      <path d="M600,330 Q615,340 628,355" fill="none" stroke="#d4a017" stroke-width="2" opacity="0.7"/>
+
+      <!-- 车把 + 后视镜 -->
+      <path d="M706,386 L694,346 L658,349" fill="none" stroke="#cfd8dc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="694" y1="346" x2="700" y2="328" stroke="#90a4ae" stroke-width="2.5"/>
+      <ellipse cx="701" cy="323" rx="5" ry="7" fill="#b0bec5" stroke="#546e7a" stroke-width="1.5"/>
+      <!-- 手 -->
+      <circle cx="661" cy="349" r="8.5" fill="#f1c896" stroke="#c99a68" stroke-width="1"/>
+    </g>
+  </g>
+
+  <!-- 台词气泡 -->
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.62;0.66;0.86;0.9;1" dur="8s" repeatCount="indefinite"/>
+    <rect x="690" y="130" width="200" height="64" rx="22" fill="#fffdf5" stroke="#111" stroke-width="3"/>
+    <path d="M712,190 L660,230 L740,192 Z" fill="#fffdf5" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="712" y="186" width="30" height="6" fill="#fffdf5"/>
+    <text x="790" y="173" class="kai" font-size="30" fill="#8b0000" text-anchor="middle">朕，来也！</text>
+  </g>
+
+  <!-- 标题 -->
+  <g>
+    <text x="40" y="80" class="kai" font-size="58" fill="#ffd54f" stroke="#5d1010" stroke-width="2" paint-order="stroke">始皇驾到</text>
+    <text x="44" y="118" class="kai" font-size="22" fill="#ffe9c7" opacity="0.9">统一六国 · 再统一高速</text>
+    <animateTransform attributeName="transform" type="translate" values="0 0; 0 -3; 0 0" dur="3s" repeatCount="indefinite"/>
+  </g>
+
+  <rect width="1200" height="600" fill="url(#vignette)" pointer-events="none"/>
+</svg>
+</body>
+</html>
