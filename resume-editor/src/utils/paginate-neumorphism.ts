@@ -2,8 +2,8 @@ import { getNeumorphismPageMarginMm } from '../styles/resume-sheet'
 import type { ResumeMeta } from '../types/resume'
 
 const A4_HEIGHT_MM = 297
-// slot 自带 12px 底部缓冲，这里只留 4px 防舍入抖动，避免底部出现过大留白
-const PAGE_SAFETY_PX = 4
+// 如果舍入抖动有实际影响可以改为 4
+const PAGE_SAFETY_PX = 0
 // 自动把拆卡后页底剩余空隙均摊到该页顶部与卡间空隙，使上下边距对称；限制单处最大增量以免拉开过大间距
 const MAX_BALANCE_GAP_PX = 16
 

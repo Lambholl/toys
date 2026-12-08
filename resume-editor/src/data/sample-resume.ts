@@ -38,9 +38,9 @@ export function createSampleResume(): ResumeProject {
         icon: 'quote',
         visible: true,
         content: [
-          '1. 熟悉 **Vue 3 / React + TypeScript** 前端工程化开发，掌握响应式布局与主流组件库；具备 Node.js（Express）与 Python（Flask）后端开发与部署经验。',
-          '2. 精通 **Python** 与 **JavaScript/TypeScript**，熟悉 Linux 部署、Docker 容器化与 Nginx 反向代理配置。',
-          '3. 具备深度 **AI Agent 辅助研发** 实践，善于制定项目规范、维护工程知识库，保障大规模代码协作质量。',
+          '1. 熟悉**Vue 3 / React + TypeScript**前端工程化开发，掌握响应式布局与主流组件库；具备Node.js（Express）与 Python（Flask）后端开发与部署经验。',
+          '2. 精通**Python**与**JavaScript/TypeScript**，熟悉Linux部署、Docker容器化与Nginx反向代理配置。',
+          '3. 具备深度**AI Agent辅助研发**实践，善于制定项目规范、维护工程知识库，保障大规模代码协作质量。',
         ].join('\n\n'),
       },
       {
@@ -57,8 +57,8 @@ export function createSampleResume(): ResumeProject {
             tags: ['Web 全栈开发', '实习'],
             dateRange: '2026.07 - 2026.09',
             content: [
-              '- 负责核心 Web IDE 模块的前后端设计与实现，基于 **React + Express** 完成多视图联动编辑功能。',
-              '- 建立工程 lint 规范与知识库文档，通过工具链约束提升团队代码一致性与交付效率。',
+              '- 负责核心Web IDE模块的前后端设计与实现，基于**React + Express**完成多视图联动编辑功能。',
+              '- 建立工程lint规范与知识库文档，通过工具链约束提升团队代码一致性与交付效率。',
             ].join('\n'),
           },
           {
@@ -68,8 +68,8 @@ export function createSampleResume(): ResumeProject {
             tags: ['前端开发', '实习'],
             dateRange: '2025.11 - 2026.02',
             content: [
-              '- 使用 **Vue 3 / React** 实现管理后台与数据可视化页面，完成桌面端与移动端响应式适配。',
-              '- 参与 Flask REST API 联调与接口性能优化，首屏加载耗时降低 35%。',
+              '- 使用**Vue 3 / React**实现管理后台与数据可视化页面，完成桌面端与移动端响应式适配。',
+              '- 参与Flask REST API联调与接口性能优化，首屏加载耗时降低35%。',
             ].join('\n'),
           },
         ],
@@ -81,8 +81,8 @@ export function createSampleResume(): ResumeProject {
         icon: 'code',
         visible: true,
         content: [
-          '- **模块化简历编辑器**：基于 Vue 3 + Markdown 实现所见即所得简历编排与 A4 PDF 导出，支持 JSON 工程持久化。',
-          '- **个人技术博客**：使用静态站点与 CloudFlare Pages 部署，持续沉淀工程实践与安全笔记。',
+          '- **模块化简历编辑器**：基于Vue 3 + Markdown实现所见即所得简历编排与A4 PDF导出，支持JSON工程持久化。',
+          '- **个人技术博客**：使用静态站点与CloudFlare Pages部署，持续沉淀工程实践与安全笔记。',
         ].join('\n'),
       },
       {
@@ -92,8 +92,8 @@ export function createSampleResume(): ResumeProject {
         icon: 'award',
         visible: true,
         content: [
-          '- 2025 全国大学生软件设计大赛 省级一等奖',
-          '- 2024 大学生网络与信息安全竞赛 省级二等奖',
+          '- 2025全国大学生软件设计大赛 省级一等奖',
+          '- 2024大学生网络与信息安全竞赛 省级二等奖',
         ].join('\n'),
       },
       {

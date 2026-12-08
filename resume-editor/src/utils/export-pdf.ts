@@ -50,6 +50,11 @@ export async function printResumeAsPdf(project: ResumeProject, title: string): P
 <title>${escapeHtml(title)}</title>
 <style>${highlightCss}</style>
 <style>${sheetCss}</style>
+<style>
+/* 分页测量必须与打印页面同宽：iframe 的竖向滚动条会占掉排版宽度，使正文提前换行 */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+</style>
 </head>
 <body>${bodyHtml}</body>
 </html>`

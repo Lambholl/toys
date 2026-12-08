@@ -167,6 +167,9 @@ function buildNeumorphismCss(meta: ResumeMeta, nmPadY: number): string {
 }
 
 .resume-sheet.style-neumorphism .resume-header-field {
+
+  font-family: ${RESUME_MONOSPACE_FONT_FAMILY};
+  font-feature-settings: ${RESUME_MONOSPACE_FONT_FEATURES};
   padding: 4px 12px;
   gap: 6px;
   background: var(--nm-sunken);
@@ -286,6 +289,8 @@ function buildNeumorphismCss(meta: ResumeMeta, nmPadY: number): string {
 }
 
 .resume-sheet.style-neumorphism .resume-entry-date {
+  font-feature-settings: ${RESUME_MONOSPACE_FONT_FEATURES};
+  font-family: ${RESUME_MONOSPACE_FONT_FAMILY};
   padding: 2px 10px;
   border-radius: 999px;
   box-shadow: inset 1.5px 1.5px 3px var(--nm-shadow-dark), inset -1.5px -1.5px 3px var(--nm-shadow-light);
@@ -348,6 +353,8 @@ export function buildResumeSheetCss(meta: ResumeMeta, forPrint = false): string 
   background: #ffffff;
   color: #111827;
   font-family: ${RESUME_FONT_FAMILY};
+  // font-family: ${RESUME_MONOSPACE_FONT_FAMILY};
+  // font-feature-settings: ${RESUME_MONOSPACE_FONT_FEATURES};
   text-autospace: normal;
   text-spacing-trim: normal; 
   font-size: var(--resume-font-size);
@@ -444,8 +451,6 @@ export function buildResumeSheetCss(meta: ResumeMeta, forPrint = false): string 
 }
 
 .resume-header-field {
-  font-family: ${RESUME_MONOSPACE_FONT_FAMILY};
-  font-feature-settings: ${RESUME_MONOSPACE_FONT_FEATURES};
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -587,8 +592,6 @@ export function buildResumeSheetCss(meta: ResumeMeta, forPrint = false): string 
 }
 
 .resume-entry-date {
-  font-family: ${RESUME_MONOSPACE_FONT_FAMILY};
-  font-feature-settings: ${RESUME_MONOSPACE_FONT_FEATURES};
   flex-shrink: 0;
   font-size: 1.07em;
   font-weight: 700;
